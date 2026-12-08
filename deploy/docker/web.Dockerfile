@@ -6,7 +6,7 @@
 # subset (including the better-sqlite3 prebuild) and the static assets.
 
 # node:24-bookworm-slim (official Docker Hub image), pinned by digest.
-FROM node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 AS build
+FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS build
 ENV CI=true \
     NEXT_TELEMETRY_DISABLED=1
 # pnpm at the exact version of the root package.json `packageManager` field; no install scripts.
@@ -30,7 +30,7 @@ COPY apps/web apps/web
 RUN pnpm --filter @termavox/web build
 
 # Same base image, pinned by the same digest.
-FROM node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 AS runtime
+FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS runtime
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
